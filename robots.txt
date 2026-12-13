@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ahmedhussein-maker.github.io/Ahmed-Academic-Page/sitemap.xml
