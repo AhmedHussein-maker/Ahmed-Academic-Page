@@ -207,6 +207,14 @@
     transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
   html.js .reveal.in{opacity:1;transform:none}
 
+  .video-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:16px;box-shadow:var(--shadow);transition:transform .35s,box-shadow .35s,border-color .35s}
+  .video-card:hover{box-shadow:var(--shadow-hover);border-color:rgba(14,107,98,.3)}
+  .video-frame{position:relative;width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000}
+  .video-frame video{display:block;width:100%;height:100%;object-fit:contain;background:#000}
+  .video-card h3{margin:16px 4px 6px;font-size:1.05rem;font-weight:700;line-height:1.7}
+  .video-note{margin:0 4px;color:var(--muted);font-size:.85rem}
+
   @media (max-width:820px){
     .hero-in{flex-direction:column;text-align:center;gap:22px}
     .role{margin-inline:auto}
@@ -337,6 +345,7 @@
       <a href="#papers">الأبحاث</a>
       <a href="#theses">الرسائل</a>
       <a href="#books">الكتب</a>
+      <a href="#video">الفيديو</a>
     </nav>
     <a class="lang-btn" href="en/" hreflang="en" lang="en" title="English version" aria-label="النسخة الإنجليزية">EN</a>
     <button class="icon-btn" id="theme" type="button" aria-label="تبديل الوضع الليلي" title="تبديل الوضع الليلي">
@@ -487,6 +496,20 @@
       <li><span class="n">٣</span><span class="t">تطبيقات وبرامج التربية الحركية</span></li>
       <li><span class="n">٤</span><span class="t">أساسيات استخدام الفوتوشوب</span></li>
     </ul>
+  </section>
+
+  <section id="video">
+    <div class="sec-head"><span class="num">٠٥</span><h2>فيديو تعليمي</h2><span class="rule"></span></div>
+    <div class="video-card reveal">
+      <div class="video-frame">
+        <video controls preload="metadata" playsinline controlsList="nodownload" title="النمو الحركي للطفل من الميلاد إلى ٦ سنوات">
+          <source src="assets/motor-development.mp4" type="video/mp4">
+          متصفحك لا يدعم تشغيل الفيديو. <a href="assets/motor-development.mp4">تحميل الفيديو (MP4)</a>
+        </video>
+      </div>
+      <h3>النمو الحركي للطفل من الميلاد إلى ٦ سنوات</h3>
+      <p class="video-note">المدة: ٤:٥٧ — التخصص: التربية الحركية ورياض الأطفال</p>
+    </div>
   </section>
 
 </main>
