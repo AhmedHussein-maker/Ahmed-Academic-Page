@@ -245,6 +245,9 @@
     html{scroll-behavior:auto}
     html.js .reveal{opacity:1;transform:none}
   }
+  footer .visits{margin:12px 0 0;font-size:.78rem;color:var(--muted);letter-spacing:.2px}
+  footer .visits b{color:var(--accent);font-weight:700;font-variant-numeric:tabular-nums}
+
   @media print{
     header.bar,#top,#progress,.blob{display:none!important}
     body{background:#fff;color:#000}
@@ -516,6 +519,7 @@
 
 <footer>
   <div class="wrap"><span class="fname">د/ أحمد محمد أحمد حسين سلام</span> — © ٢٠٢٦</div>
+  <div class="wrap"><p class="visits" id="visits" hidden>الزيارات: <b id="visits-n"></b></p></div>
 </footer>
 
 <button id="top" type="button" aria-label="أعلى الصفحة">
@@ -610,6 +614,28 @@
     t.select();try{document.execCommand('copy');cb();}catch(e){}
     document.body.removeChild(t);
   }
+})();
+</script>
+<script>
+(function(){
+  var box=document.getElementById('visits'),num=document.getElementById('visits-n');
+  if(!box||!num||!window.fetch||!window.AbortController){return;}
+  var NS='ahmedhussein-maker.github.io',KEY='academic-page',API='https://abacus.jasoncameron.dev';
+  var first=true;
+  try{first=!sessionStorage.getItem('academic-page-seen');}catch(e){}
+  var ctrl=new AbortController();
+  var timer=setTimeout(function(){try{ctrl.abort();}catch(e){}},8000);
+  var ar='٠١٢٣٤٥٦٧٨٩';
+  function stop(){clearTimeout(timer);}
+  fetch(API+'/'+(first?'hit':'get')+'/'+NS+'/'+KEY,{cache:'no-store',referrerPolicy:'no-referrer',credentials:'omit',signal:ctrl.signal})
+    .then(function(r){if(!r.ok){throw new Error(r.status);}return r.json();})
+    .then(function(d){
+      if(typeof d.value!=='number'||!isFinite(d.value)){stop();return;}
+      if(first){try{sessionStorage.setItem('academic-page-seen','1');}catch(e){}}
+      num.textContent=String(d.value).replace(/[0-9]/g,function(c){return ar[+c];});
+      box.hidden=false;stop();
+    })
+    .catch(function(){stop();});
 })();
 </script>
 </body>
