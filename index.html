@@ -192,6 +192,22 @@
     background:rgba(169,130,47,.14);color:var(--gold);font-size:.8rem;font-weight:800;font-family:"Cairo",sans-serif}
   ul.books span.t{font-size:.98rem;font-weight:500}
 
+  .book-dl{background:var(--card);border:1px solid var(--line);border-radius:18px;
+    padding:22px 24px;margin-top:14px;box-shadow:var(--shadow)}
+  .book-dl-head{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+  .book-dl-head .n{width:30px;height:30px;flex:0 0 auto;border-radius:9px;display:grid;place-items:center;
+    background:rgba(169,130,47,.14);color:var(--gold);font-size:.8rem;font-weight:800;font-family:"Cairo",sans-serif}
+  .book-dl-head h3{font-size:1.06rem;margin:0}
+  .book-dl p{margin:0 0 8px;color:var(--muted);font-size:.94rem;line-height:1.9}
+  .book-dl p.book-dl-meta{font-size:.82rem;margin-bottom:0}
+  .book-dl-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  .book-dl-links a{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:12px;
+    border:1px solid var(--line);background:var(--card2);color:var(--ink);font-weight:600;font-size:.92rem;
+    text-decoration:none;transition:transform .2s,border-color .2s,background .2s}
+  .book-dl-links a:hover{transform:translateY(-2px);border-color:rgba(14,107,98,.45)}
+  .book-dl-links a.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  .book-dl-links a.primary:hover{background:var(--accent2);border-color:var(--accent2)}
+
   footer{margin-top:44px;padding:30px 0 46px;border-top:1px solid var(--line);
     color:var(--muted);font-size:.85rem;text-align:center}
   footer .fname{color:var(--ink);font-weight:700;font-family:"Cairo",sans-serif}
@@ -498,8 +514,16 @@
       <li><span class="n">١</span><span class="t">أنشطة اللعب الحركي</span></li>
       <li><span class="n">٢</span><span class="t">التربية الحركية لطفل الروضة</span></li>
       <li><span class="n">٣</span><span class="t">تطبيقات وبرامج التربية الحركية</span></li>
-      <li><span class="n">٤</span><span class="t">أساسيات استخدام الفوتوشوب</span></li>
     </ul>
+    <article class="book-dl reveal">
+      <div class="book-dl-head"><span class="n">٤</span><h3>أساسيات استخدام الفوتوشوب</h3></div>
+      <p>دليل عملي مبسّط لتعلم برنامج أدوبي فوتوشوب من البداية: واجهة البرنامج وصندوق الأدوات أداةً أداة، وأنظمة الألوان وأنواع ملفات الصور ووحدات القياس، واللوحات (الطبقات و Color و Action)، وقوائم البرنامج الرئيسية، ثم تطبيقات عملية مثل كتابة النص ثلاثي الأبعاد وتصحيح لون العين الحمراء.</p>
+      <p class="book-dl-meta">نسخة PDF ونسخة وورد (٧٧ صفحة) — الكتاب كامل ومتاح للتحميل مجانًا</p>
+      <div class="book-dl-links">
+        <a class="primary" href="books/photoshop-basics.pdf" download="أساسيات استخدام الفوتوشوب.pdf">تحميل الكتاب (PDF)</a>
+        <a href="books/photoshop-basics.docx" download="أساسيات استخدام الفوتوشوب.docx">نسخة الوورد (DOCX)</a>
+      </div>
+    </article>
   </section>
 
   <section id="video">
@@ -663,4 +687,5 @@
 </script>
 </body>
 </html>
+
 
